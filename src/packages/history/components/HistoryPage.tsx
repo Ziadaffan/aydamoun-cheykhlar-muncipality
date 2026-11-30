@@ -42,7 +42,7 @@ export default function HistoryPage() {
 
         <section className="rounded-2xl border border-white/20 bg-white/80 p-6 shadow-lg backdrop-blur-sm md:p-8">
           <h2 className="mb-4 text-2xl font-bold text-blue-600">{t('aboutUs.municipality.villageTitle')}</h2>
-          <p className="text-lg leading-relaxed text-gray-700">{t('aboutUs.municipality.villageDescription')}</p>
+          <p className="text-lg leading-relaxed whitespace-pre-line text-gray-700">{t('aboutUs.municipality.villageDescription')}</p>
         </section>
 
         <div className="grid gap-6 md:grid-cols-2">

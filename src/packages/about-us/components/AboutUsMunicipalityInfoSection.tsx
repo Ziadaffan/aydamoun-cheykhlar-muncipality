@@ -21,7 +21,7 @@ export default function AboutUsMunicipalityInfoSection({ t }: AboutUsMunicipalit
                 <div className="absolute -inset-4 rounded-2xl bg-gradient-to-r from-blue-400 to-sky-400 opacity-10 blur-sm"></div>
                 <div className="relative rounded-2xl border border-white/20 bg-white/80 p-10 shadow-xl backdrop-blur-sm">
                   <h3 className="mb-6 text-3xl font-bold text-blue-600">{t('aboutUs.municipality.villageTitle')}</h3>
-                  <p className="text-lg leading-relaxed font-medium text-gray-700">{t('aboutUs.municipality.villageDescription')}</p>
+                  <p className="text-lg leading-relaxed font-medium whitespace-pre-line text-gray-700">{t('aboutUs.municipality.villageDescription')}</p>
                 </div>
               </div>
             </div>
