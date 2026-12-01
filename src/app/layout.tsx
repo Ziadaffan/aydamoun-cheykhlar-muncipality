@@ -4,6 +4,7 @@ import { Amiri } from 'next/font/google';
 import './globals.css';
 import ClientLayout from './layout/ClientLayout';
 import { themeBootstrapScript } from '@/packages/common/utils/theme.utils';
+import { SITE_URL } from '@/lib/seo';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -28,8 +29,26 @@ const balooBhaijaan2 = Baloo_Bhaijaan_2({
 });
 
 export const metadata: Metadata = {
-  title: 'بلدية عيدمون شيخلار',
-  description: 'موقع بلدية عيدمون شيخلار الرسمي - خدمات بلدية شاملة للمواطنين',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'بلدية عيدمون شيخلار الرسمية',
+    template: '%s | بلدية عيدمون شيخلار',
+  },
+  description: 'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان. تابعوا أخبار البلدية، تاريخ البلدة، المجلس البلدي والخدمات المحلية.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'ar_LB',
+    siteName: 'بلدية عيدمون شيخلار',
+    title: 'بلدية عيدمون شيخلار الرسمية',
+    description: 'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 // 'i18nextLng' = LANGUAGE_STORAGE_KEY in src/i18n.ts (not imported: that module is client-side).
