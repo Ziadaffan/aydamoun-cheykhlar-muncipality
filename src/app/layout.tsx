@@ -31,10 +31,11 @@ const balooBhaijaan2 = Baloo_Bhaijaan_2({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'بلدية عيدمون شيخلار الرسمية',
-    template: '%s | بلدية عيدمون شيخلار',
+    default: 'بلدية عيدمون شيخلار | Aydamoun Cheikh Lahr Municipality',
+    template: '%s | Aydamoun Cheikh Lahr Municipality',
   },
-  description: 'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان. تابعوا أخبار البلدية، تاريخ البلدة، المجلس البلدي والخدمات المحلية.',
+  description:
+    'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان. Official website of Aydamoun Cheikh Lahr Municipality in Akkar, Lebanon, with local services and community information.',
   alternates: {
     canonical: '/',
   },
@@ -42,8 +43,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ar_LB',
     siteName: 'بلدية عيدمون شيخلار',
-    title: 'بلدية عيدمون شيخلار الرسمية',
-    description: 'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان.',
+    title: 'بلدية عيدمون شيخلار | Aydamoun Cheikh Lahr Municipality',
+    description: 'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان. Official website of Aydamoun Cheikh Lahr Municipality in Lebanon.',
   },
   robots: {
     index: true,
