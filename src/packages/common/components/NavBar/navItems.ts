@@ -29,6 +29,8 @@ export const ADMIN_ITEMS: NavItem[] = [
   { href: '/admin/services', labelKey: 'navigation.main.adminServices' },
   { href: '/admin/council', labelKey: 'navigation.main.adminCouncil' },
   { href: '/admin/history', labelKey: 'navigation.main.adminHistory' },
+  { href: '/admin/village-story', labelKey: 'navigation.main.adminVillageStory' },
+  { href: '/admin/settings', labelKey: 'navigation.main.adminSettings' },
   { href: '/admin/users', labelKey: 'navigation.main.adminUsers' },
 ];
 

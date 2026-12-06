@@ -1,37 +1,24 @@
 'use client';
 
 import MapCard from '@/packages/common/components/MapCard';
+import TextSkeleton from '@/packages/village-story/components/TextSkeleton';
+import { telHref, useLocalizedSiteSettings, type LocalizedSiteSettings } from '@/packages/site-settings/hooks/useLocalizedSiteSettings';
 
 interface ContactInfo {
-  id: number;
+  id: string;
   icon: string;
   titleKey: string;
-  valueKey: string;
+  value: (settings: LocalizedSiteSettings) => string | null;
   /** Link for the value. Linked values (phone, email) are shown left-to-right so they keep their order in RTL. */
   href?: (value: string) => string;
 }
 
 const contactInfo: ContactInfo[] = [
-  {
-    id: 1,
-    icon: '🕒',
-    titleKey: 'home.contact.info.timing.title',
-    valueKey: 'home.contact.info.timing.value',
-  },
-  {
-    id: 2,
-    icon: '📞',
-    titleKey: 'home.contact.info.phone.title',
-    valueKey: 'home.contact.info.phone.value',
-    href: value => `tel:${value.replace(/[^\d+]/g, '')}`,
-  },
-  {
-    id: 3,
-    icon: '✉️',
-    titleKey: 'home.contact.info.email.title',
-    valueKey: 'home.contact.info.email.value',
-    href: value => `mailto:${value}`,
-  },
+  { id: 'timing', icon: '🕒', titleKey: 'home.contact.info.timing.title', value: s => s.officeHours },
+  { id: 'phone', icon: '📞', titleKey: 'home.contact.info.phone.title', value: s => s.phone, href: telHref },
+  { id: 'emergencyPhone', icon: '🚨', titleKey: 'home.contact.info.emergencyPhone.title', value: s => s.emergencyPhone, href: telHref },
+  { id: 'email', icon: '✉️', titleKey: 'home.contact.info.email.title', value: s => s.email, href: value => `mailto:${value}` },
+  { id: 'address', icon: '📍', titleKey: 'home.contact.info.address.title', value: s => s.address },
 ];
 
 interface HomeContactSectionProps {
@@ -39,6 +26,16 @@ interface HomeContactSectionProps {
 }
 
 export default function HomeContactSection({ t }: HomeContactSectionProps) {
+  // Contact details managed by the admins; a skeleton while loading, the built-in values if the API fails.
+  const { settings } = useLocalizedSiteSettings();
+  const rows = settings
+    ? contactInfo.flatMap(info => {
+        const text = info.value(settings);
+        return text ? [{ ...info, text }] : [];
+      })
+    : [];
+  const showMap = !settings || !!settings.coordinates;
+
   return (
     <section className="relative overflow-hidden py-20">
       <div className="relative container mx-auto px-6">
@@ -48,39 +45,47 @@ export default function HomeContactSection({ t }: HomeContactSectionProps) {
             <div className="mx-auto h-1.5 w-32 rounded-full bg-gradient-to-r from-blue-500 to-sky-500"></div>
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+          <div className={`grid grid-cols-1 items-start gap-8 ${showMap ? 'lg:grid-cols-2' : 'mx-auto max-w-2xl'}`}>
             <div className="space-y-6">
-              {contactInfo.map(info => (
-                <div key={info.id} className="relative">
-                  <div className="absolute -inset-4 rounded-2xl bg-gradient-to-r from-blue-400 to-sky-400 opacity-10 blur-sm"></div>
-                  <div className="relative rounded-2xl border border-white/20 bg-white/80 p-6 shadow-xl backdrop-blur-sm">
-                    <div className="flex items-start gap-4">
-                      <div className="text-3xl">{info.icon}</div>
-                      <div className="flex-1">
-                        <h3 className="mb-2 text-lg font-semibold text-gray-800">{t(info.titleKey)}</h3>
-                        <p className="leading-relaxed text-gray-700">
-                          {info.href ? (
-                            <a href={info.href(t(info.valueKey))} dir="ltr" className="text-blue-700 hover:underline">
-                              {t(info.valueKey)}
-                            </a>
-                          ) : (
-                            t(info.valueKey)
-                          )}
-                        </p>
+              {!settings
+                ? Array.from({ length: 3 }, (_, i) => (
+                    <div key={i} className="rounded-2xl border border-white/20 bg-white/80 p-6 shadow-xl">
+                      <TextSkeleton lines={2} />
+                    </div>
+                  ))
+                : rows.map(info => (
+                    <div key={info.id} className="relative">
+                      <div className="absolute -inset-4 rounded-2xl bg-gradient-to-r from-blue-400 to-sky-400 opacity-10 blur-sm"></div>
+                      <div className="relative rounded-2xl border border-white/20 bg-white/80 p-6 shadow-xl backdrop-blur-sm">
+                        <div className="flex items-start gap-4">
+                          <div className="text-3xl">{info.icon}</div>
+                          <div className="flex-1">
+                            <h3 className="mb-2 text-lg font-semibold text-gray-800">{t(info.titleKey)}</h3>
+                            <p className="leading-relaxed whitespace-pre-line text-gray-700">
+                              {info.href ? (
+                                <a href={info.href(info.text)} dir="ltr" className="text-blue-700 hover:underline">
+                                  {info.text}
+                                </a>
+                              ) : (
+                                info.text
+                              )}
+                            </p>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-              ))}
+                  ))}
             </div>
 
-            <div className="relative">
-              <div className="absolute -inset-4 rounded-2xl bg-gradient-to-r from-blue-400 to-sky-400 opacity-10 blur-sm"></div>
-              <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/80 shadow-xl backdrop-blur-sm">
-                <div className="absolute -top-3 end-6 z-10 h-6 w-6 rounded-full bg-gradient-to-r from-blue-500 to-sky-500"></div>
-                <MapCard />
+            {showMap && (
+              <div className="relative">
+                <div className="absolute -inset-4 rounded-2xl bg-gradient-to-r from-blue-400 to-sky-400 opacity-10 blur-sm"></div>
+                <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/80 shadow-xl backdrop-blur-sm">
+                  <div className="absolute end-6 -top-3 z-10 h-6 w-6 rounded-full bg-gradient-to-r from-blue-500 to-sky-500"></div>
+                  {settings?.coordinates ? <MapCard center={settings.coordinates} /> : <div className="h-[400px] animate-pulse bg-gray-200" />}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

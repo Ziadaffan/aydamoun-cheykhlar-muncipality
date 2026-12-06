@@ -9,6 +9,13 @@ type LegalSection = {
   body: string[];
 };
 
+/** The "contact" section's paragraphs followed by the contact details lines. */
+export function withContact(key: string, body: string[], contactLines: string[]): string[] {
+  if (key !== 'contact') return body;
+  // t(..., { returnObjects: true }) hands back the key as a string if the namespace isn't loaded yet.
+  return [...(Array.isArray(body) ? body : []), ...contactLines];
+}
+
 type LegalPageProps = {
   title: string;
   lastUpdated: string;

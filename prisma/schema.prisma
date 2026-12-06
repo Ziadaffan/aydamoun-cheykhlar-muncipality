@@ -306,3 +306,52 @@ model HistoryEntry {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
+
+/// "Our village's story" (website history page, home and about-us cards, the app):
+/// a single row with id "main". Without it the API serves the built-in texts.
+model VillageStory {
+  id          String @id @default("main")
+  title       String
+  tagline     String
+  teaser      String
+  description String @db.Text
+  mission     String @db.Text
+  vision      String @db.Text
+
+  /// English versions (optional; Arabic is shown when empty).
+  titleEn       String?
+  taglineEn     String?
+  teaserEn      String?
+  descriptionEn String? @db.Text
+  missionEn     String? @db.Text
+  visionEn      String? @db.Text
+
+  /// Cloudinary public id; null means the default photo (home-slides/village-story).
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Contact details, office hours, map position and links of the municipality (one row, "main").
+/// Empty fields are hidden on the website and in the app.
+model SiteSettings {
+  id             String   @id @default("main")
+  phone          String?
+  emergencyPhone String?
+  whatsapp       String?
+  email          String?
+  /// Office hours and address in Arabic, with optional English versions.
+  officeHours    String?
+  officeHoursEn  String?
+  address        String?
+  addressEn      String?
+  latitude       Float?
+  longitude      Float?
+  facebookUrl    String?
+  instagramUrl   String?
+  youtubeUrl     String?
+  appStoreUrl    String?
+  playStoreUrl   String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

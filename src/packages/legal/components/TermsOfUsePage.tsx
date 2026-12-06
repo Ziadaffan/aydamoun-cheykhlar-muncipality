@@ -1,7 +1,8 @@
 'use client';
 
 import { useTranslation } from 'react-i18next';
-import LegalPage from './LegalPage';
+import { useLegalContactLines } from '../hooks/useLegalContactLines';
+import LegalPage, { withContact } from './LegalPage';
 
 const SECTION_KEYS = [
   'acceptance',
@@ -19,6 +20,8 @@ const SECTION_KEYS = [
 
 export default function TermsOfUsePage() {
   const { t } = useTranslation();
+  // The municipality's email, phone and address, as managed by the admins.
+  const contactLines = useLegalContactLines();
 
   return (
     <LegalPage
@@ -27,7 +30,7 @@ export default function TermsOfUsePage() {
       intro={t('legal.terms.intro')}
       sections={SECTION_KEYS.map(key => ({
         heading: t(`legal.terms.sections.${key}.heading`),
-        body: t(`legal.terms.sections.${key}.body`, { returnObjects: true }) as unknown as string[],
+        body: withContact(key, t(`legal.terms.sections.${key}.body`, { returnObjects: true }) as unknown as string[], contactLines),
       }))}
     />
   );

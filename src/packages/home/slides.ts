@@ -17,8 +17,9 @@ export const HOME_SLIDES: readonly HeroSlide[] = [
 ];
 
 /**
- * "Our village's story" picture (home card and the history page's header), the
- * same as the app's. To change it, replace home-slides/village-story in the
- * Cloudinary Media Library.
+ * The DEFAULT "Our village's story" picture only. The pages show the photo from
+ * GET /api/village-story (imageUrl), which admins replace at /admin/village-story;
+ * this one is served while none was uploaded and is never deleted by the API.
+ * Used through DEFAULT_VILLAGE_STORY_IMAGE (src/packages/village-story/defaults.ts).
  */
 export const VILLAGE_STORY_IMAGE = 'home-slides/village-story';
