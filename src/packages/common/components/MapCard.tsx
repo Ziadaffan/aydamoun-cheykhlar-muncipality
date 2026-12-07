@@ -3,9 +3,18 @@
 import { MapContainer, TileLayer } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 
-export default function MapCard() {
+/** The municipality's position (from the site settings) on an OpenStreetMap map. */
+export default function MapCard({ center }: { center: [number, number] }) {
   return (
-    <MapContainer dragging={false} center={[34.6003043, 36.2888408]} zoom={13} style={{ height: '400px', width: '100%' }} scrollWheelZoom={false}>
+    // Leaflet reads `center` only when it mounts: a new key re-centres it after a change.
+    <MapContainer
+      key={center.join(',')}
+      dragging={false}
+      center={center}
+      zoom={13}
+      style={{ height: '400px', width: '100%' }}
+      scrollWheelZoom={false}
+    >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

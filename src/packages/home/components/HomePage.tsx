@@ -18,7 +18,7 @@ export default function HomePage() {
 
       <HomeAnnouncements t={t} />
 
-      <HomeHistoryTeaser t={t} />
+      <HomeHistoryTeaser />
 
       <HomeLatestNews t={t} />
 

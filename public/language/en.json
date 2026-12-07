@@ -46,6 +46,8 @@
       "adminServices": "Manage services",
       "adminCouncil": "Municipal council",
       "adminHistory": "Town history",
+      "adminVillageStory": "Village story",
+      "adminSettings": "Contact & settings",
       "language": "Language",
       "theme": "Appearance",
       "themeSystem": "System",
@@ -70,11 +72,8 @@
       "title": "About the municipality",
       "description": "Aydamoun Cheykhlar Municipality is a local government body that has served its citizens and developed the area since its founding. We are committed to providing the best municipal services and ensuring sustainable development for our community.",
       "message": "Our mission",
-      "messageText": "We are committed to delivering high-quality municipal services with transparency and efficiency, with a focus on community participation and sustainable development.",
       "vision": "Our vision",
-      "visionText": "Building a safe, clean and thriving town whose citizens take part in decision-making.",
       "villageTitle": "About our town",
-      "villageDescription": "Aydamoun is a Lebanese town in the Akkar district of North Lebanon, 700 meters above sea level, known for its green mountain landscape and peaceful atmosphere. Its people include both residents and members of the diaspora, and the town is known for its long history and natural beauty. Through its municipality, it works to strengthen local development and essential services for its people.",
       "subtitle": "Get to know the municipality and its council — one team working wholeheartedly for Aydamoun Cheykhlar and its people."
     },
     "president": {
@@ -109,8 +108,6 @@
     }
   },
   "history": {
-    "title": "Our village's story",
-    "tagline": "Akkar District, North Lebanon · 700 m above sea level",
     "timeline": {
       "title": "Moments from our history",
       "lead": "The village's story through the years, as told by the municipality",
@@ -121,8 +118,7 @@
         "title": "The story is being written",
         "body": "The municipality is gathering milestones from Aydamoun's history. They'll appear here soon"
       }
-    },
-    "subtitle": "Our town’s story as our grandparents lived it, told here so it stays alive for the generations to come."
+    }
   },
   "home": {
     "hero": {
@@ -155,20 +151,19 @@
       "subtitle": "Get in touch with us anytime",
       "info": {
         "timing": {
-          "title": "Opening hours",
-          "value": "Sunday - Thursday: 8:00 AM - 4:00 PM"
+          "title": "Opening hours"
         },
         "phone": {
-          "title": "Phone number",
-          "value": "+961 6 000 000"
+          "title": "Phone number"
+        },
+        "emergencyPhone": {
+          "title": "Emergency phone"
         },
         "email": {
-          "title": "Email",
-          "value": "info@aydamoun-cheykhlar-municipality.org"
+          "title": "Email"
         },
         "address": {
-          "title": "Address",
-          "value": "Aydamoun Cheykhlar Municipality, Lebanon"
+          "title": "Address"
         }
       },
       "map": {
@@ -189,10 +184,6 @@
       "viewAllLabel": "View all announcements",
       "emptyTitle": "No announcements right now",
       "emptyBody": "All is calm in the village. Municipality announcements will show up here as soon as they're posted"
-    },
-    "history": {
-      "title": "Our village's story",
-      "body": "Get to know Aydamoun: its nature, its people and its municipality's mission"
     }
   },
   "services": {
@@ -316,10 +307,20 @@
     }
   },
   "footer": {
-    "title": "Aydamoun Cheykhlar Municipality 2025",
+    "title": "Aydamoun Cheykhlar Municipality",
     "privacyPolicy": "Privacy policy",
     "termsOfUse": "Terms of use",
-    "copyright": "© 2025 All rights reserved"
+    "copyright": "© {{year}} All rights reserved",
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "youtube": "YouTube",
+      "whatsapp": "WhatsApp"
+    },
+    "stores": {
+      "appStore": "Download on the App Store",
+      "googlePlay": "Get it on Google Play"
+    }
   },
   "auth": {
     "login": {
@@ -653,6 +654,67 @@
         "description": "Description",
         "image": "Image (optional)",
         "orderHint": "Milestones are shown from the lowest to the highest order (chronologically)."
+      }
+    },
+    "villageStory": {
+      "title": "Village story",
+      "description": "The texts and photo of \"Our village's story\", shown on the story page, the home page, the \"About us\" page and in the app",
+      "fields": {
+        "title": "Title",
+        "tagline": "Tagline",
+        "teaser": "Short teaser",
+        "description": "About our town",
+        "mission": "Our mission",
+        "vision": "Our vision",
+        "image": "Photo"
+      },
+      "hints": {
+        "tagline": "Shown under the title at the top of the story page, e.g. location and altitude.",
+        "teaser": "A short sentence shown on the story card on the home page.",
+        "description": "Lines and paragraphs are kept as you type them.",
+        "image": "Pick a photo to replace the current one. Without an uploaded photo the default one is shown."
+      }
+    },
+    "settings": {
+      "title": "Contact & settings",
+      "description": "Phone numbers, email, office hours, address, map position and links, as shown on the website (home page, page footer, privacy policy and terms of use) and in the app",
+      "sections": {
+        "contact": "Contact",
+        "office": "Municipal office",
+        "map": "Map",
+        "links": "Social media & app"
+      },
+      "fields": {
+        "phone": "Phone number",
+        "emergencyPhone": "Emergency phone",
+        "whatsapp": "WhatsApp number",
+        "email": "Email",
+        "officeHours": "Office hours",
+        "address": "Address",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "facebookUrl": "Facebook page link",
+        "instagramUrl": "Instagram account link",
+        "youtubeUrl": "YouTube channel link",
+        "appStoreUrl": "App Store link of the app",
+        "playStoreUrl": "Google Play link of the app"
+      },
+      "hints": {
+        "empty": "Leave any field empty to hide it on the website and in the app.",
+        "whatsapp": "With the country code, e.g. +961 70 000 000. Shown in the page footer as a link to a WhatsApp chat.",
+        "english": "The English versions are shown to visitors using the website or the app in English. When left empty the Arabic text is shown.",
+        "map": "To copy the coordinates from Google Maps: right-click the municipality's location (or long-press it on a phone) and the numbers appear, e.g. 34.6003043, 36.2888408. The first is the latitude, the second the longitude. Leave both empty to hide the map.",
+        "links": "Full links starting with https://. An icon or button is shown only for the links that are filled in."
+      },
+      "errors": {
+        "phone": "Invalid number: digits, spaces, +, - and parentheses only",
+        "email": "Invalid email address",
+        "url": "The link must start with https://",
+        "tooLong": "Must be at most {{max}} characters",
+        "latitude": "Latitude is a number between -90 and 90",
+        "longitude": "Longitude is a number between -180 and 180",
+        "coordinatesPair": "Enter both latitude and longitude, or leave both empty",
+        "invalid": "Some values are invalid. Please check the fields and try again."
       }
     },
     "council": {
@@ -1037,10 +1099,7 @@
         "contact": {
           "heading": "Contact us",
           "body": [
-            "For any question about privacy or your personal data, you can contact Aydamoun Cheykhlar Municipality:",
-            "Email: info@aydamoun-cheykhlar-municipality.org",
-            "Phone: +961 6 000 000",
-            "Address: Aydamoun Cheykhlar Municipality, Lebanon"
+            "For any question about privacy or your personal data, you can contact Aydamoun Cheykhlar Municipality:"
           ]
         }
       }
@@ -1123,13 +1182,15 @@
         "contact": {
           "heading": "Contact us",
           "body": [
-            "For any question about these terms, you can contact Aydamoun Cheykhlar Municipality:",
-            "Email: info@aydamoun-cheykhlar-municipality.org",
-            "Phone: +961 6 000 000",
-            "Address: Aydamoun Cheykhlar Municipality, Lebanon"
+            "For any question about these terms, you can contact Aydamoun Cheykhlar Municipality:"
           ]
         }
       }
+    },
+    "contactLines": {
+      "email": "Email: {{email}}",
+      "phone": "Phone: {{phone}}",
+      "address": "Address: {{address}}"
     }
   },
   "announcements": {

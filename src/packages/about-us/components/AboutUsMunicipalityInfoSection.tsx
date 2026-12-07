@@ -1,5 +1,9 @@
+'use client';
+
 import { TFunction } from 'i18next';
 import React from 'react';
+import TextSkeleton from '@/packages/village-story/components/TextSkeleton';
+import { useLocalizedVillageStory } from '@/packages/village-story/hooks/useLocalizedVillageStory';
 import HistoryTeaserCard from '@/packages/history/components/HistoryTeaserCard';
 import PageHeader from '@/packages/common/components/PageHeader';
 
@@ -8,6 +12,9 @@ type AboutUsMunicipalityInfoSectionProps = {
 };
 
 export default function AboutUsMunicipalityInfoSection({ t }: AboutUsMunicipalityInfoSectionProps) {
+  // Description, mission and vision are the village story's (admin-managed).
+  const { story } = useLocalizedVillageStory();
+
   return (
     <section className="relative overflow-hidden border-b border-gray-300 pt-12 pb-20">
       <div className="relative container mx-auto px-6">
@@ -21,7 +28,11 @@ export default function AboutUsMunicipalityInfoSection({ t }: AboutUsMunicipalit
                 <div className="absolute -inset-4 rounded-2xl bg-gradient-to-r from-blue-400 to-sky-400 opacity-10 blur-sm"></div>
                 <div className="relative rounded-2xl border border-white/20 bg-white/80 p-10 shadow-xl backdrop-blur-sm">
                   <h3 className="mb-6 text-3xl font-bold text-blue-600">{t('aboutUs.municipality.villageTitle')}</h3>
-                  <p className="text-lg leading-relaxed font-medium whitespace-pre-line text-gray-700">{t('aboutUs.municipality.villageDescription')}</p>
+                  {story ? (
+                    <p className="text-lg leading-relaxed font-medium whitespace-pre-line text-gray-700">{story.description}</p>
+                  ) : (
+                    <TextSkeleton lines={6} />
+                  )}
                 </div>
               </div>
             </div>
@@ -37,7 +48,7 @@ export default function AboutUsMunicipalityInfoSection({ t }: AboutUsMunicipalit
                 <div className="absolute -inset-4 rounded-2xl bg-gradient-to-r from-blue-400 to-sky-400 opacity-10 blur-sm"></div>
                 <div className="relative h-full rounded-2xl border border-white/20 bg-white/80 p-8 shadow-xl backdrop-blur-sm">
                   <h3 className="mb-6 text-3xl font-bold text-blue-600">{t('aboutUs.municipality.message')}</h3>
-                  <p className="leading-relaxed font-medium text-gray-700">{t('aboutUs.municipality.messageText')}</p>
+                  {story ? <p className="leading-relaxed font-medium whitespace-pre-line text-gray-700">{story.mission}</p> : <TextSkeleton lines={3} />}
                 </div>
               </div>
 
@@ -45,7 +56,7 @@ export default function AboutUsMunicipalityInfoSection({ t }: AboutUsMunicipalit
                 <div className="absolute -inset-4 rounded-2xl bg-gradient-to-r from-blue-400 to-sky-400 opacity-10 blur-sm"></div>
                 <div className="relative h-full rounded-2xl border border-white/20 bg-white/80 p-8 shadow-xl backdrop-blur-sm">
                   <h3 className="mb-6 text-3xl font-bold text-blue-600">{t('aboutUs.municipality.vision')}</h3>
-                  <p className="leading-relaxed font-medium text-gray-700">{t('aboutUs.municipality.visionText')}</p>
+                  {story ? <p className="leading-relaxed font-medium whitespace-pre-line text-gray-700">{story.vision}</p> : <TextSkeleton lines={3} />}
                 </div>
               </div>
             </div>
