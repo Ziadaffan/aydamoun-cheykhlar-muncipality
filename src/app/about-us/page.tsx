@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import AboutUsPage from '@/packages/about-us/components/AboutUsPage';
+import ServerData from '@/lib/server-data';
+import { AboutUsService } from '@/packages/about-us/services/about-us.service';
 
 export const metadata: Metadata = {
   title: 'من نحن | About Us',
@@ -8,6 +10,13 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about-us' },
 };
 
+// Server-rendered with the council from the database, refreshed at most every minute.
+export const revalidate = 60;
+
 export default function page() {
-  return <AboutUsPage />;
+  return (
+    <ServerData queries={[{ queryKey: ['council-members'], load: () => AboutUsService.instance().getCouncilMembers() }]}>
+      <AboutUsPage />
+    </ServerData>
+  );
 }

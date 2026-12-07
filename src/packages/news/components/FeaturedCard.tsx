@@ -48,7 +48,14 @@ export const FeaturedCard = ({ news, t }: FeaturedCardProps) => {
       <div className="grid grid-cols-1 gap-0 lg:grid-cols-2">
         {/* Image Section */}
         <div className="relative h-64 overflow-hidden bg-gray-100 sm:h-80 lg:h-auto lg:min-h-[26rem]">
-          <Image src={currentImage} loader={newsImageLoader(currentImage)} alt={title} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+          <Image
+            src={currentImage}
+            loader={newsImageLoader(currentImage)}
+            alt={title}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
           {hasMultipleImages && <NewsFleshesImage nextImage={nextImage} prevImage={prevImage} />}
@@ -56,7 +63,7 @@ export const FeaturedCard = ({ news, t }: FeaturedCardProps) => {
           {hasMultipleImages && <ImageIndicators currentImageIndex={currentImageIndex} setCurrentImageIndex={setCurrentImageIndex} news={news} />}
 
           {/* Category Badge */}
-          <div className="absolute top-6 start-6">
+          <div className="absolute start-6 top-6">
             <span className={`inline-flex items-center rounded-full border px-4 py-2 text-sm font-medium ${categoryColors[news.category]}`}>
               {categoryLabel(news.category)}
             </span>
@@ -71,12 +78,12 @@ export const FeaturedCard = ({ news, t }: FeaturedCardProps) => {
             </svg>
             {news.author}
             <span className="mx-2">•</span>
-            {relativeDate(news.createdAt)}
+            <time dateTime={new Date(news.createdAt).toISOString()} suppressHydrationWarning>
+              {relativeDate(news.createdAt)}
+            </time>
           </div>
 
-          <h3 className="mb-4 line-clamp-3 text-2xl leading-tight font-bold text-gray-900 transition-colors group-hover:text-blue-600">
-            {title}
-          </h3>
+          <h3 className="mb-4 line-clamp-3 text-2xl leading-tight font-bold text-gray-900 transition-colors group-hover:text-blue-600">{title}</h3>
 
           <p className="mb-6 line-clamp-4 text-lg leading-relaxed text-gray-600">{textPreview(loc(news.content, news.contentEn))}</p>
 

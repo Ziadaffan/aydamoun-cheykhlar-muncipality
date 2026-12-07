@@ -3,51 +3,41 @@
 import BaseProvider from '@/app/providers/BaseProvider';
 import NavBar from '@/packages/common/components/NavBar/NavBar';
 import SessionManager from '@/packages/common/components/SessionManager';
-import { useEffect, useState } from 'react';
-import i18n from '@/i18n';
-import Spinner from '@/packages/common/components/Spinner';
+import { useEffect } from 'react';
+import { HydrationBoundary, type DehydratedState } from '@tanstack/react-query';
+import { restoreSavedLanguage } from '@/i18n';
 import Footer from '@/packages/common/components/Footer';
 import { useTrackInAppHistory } from '@/packages/common/hooks/useInAppHistory';
 
 type ClientLayoutProps = {
   children: React.ReactNode;
+  /** Site-wide data loaded on the server (site settings for the footer). */
+  dehydratedState?: DehydratedState;
 };
 
-export default function ClientLayout({ children }: ClientLayoutProps) {
-  const [mounted, setMounted] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+// Always renders the page: never gate it behind "mounted" or "translations ready", or the server HTML is only
+// a spinner and search engines see an empty site.
+export default function ClientLayout({ children, dehydratedState }: ClientLayoutProps) {
   // Lets BackButton tell "came from another page here" from "opened directly".
   useTrackInAppHistory();
 
+  // After the first (Arabic) render, so it matches the server HTML.
   useEffect(() => {
-    const loadTranslations = async () => {
-      try {
-        await i18n.loadNamespaces('translation');
-        setIsLoading(false);
-      } catch (error) {
-        console.error('Error loading translations:', error);
-        setIsLoading(false);
-      }
-    };
-
-    loadTranslations();
-    setMounted(true);
+    restoreSavedLanguage();
   }, []);
-
-  if (!mounted || isLoading) {
-    return <Spinner className="min-h-screen" />;
-  }
 
   return (
     <BaseProvider>
-      <SessionManager />
-      <div className="flex min-h-screen flex-col">
-        <header className="sticky top-0 z-50">
-          <NavBar />
-        </header>
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </div>
+      <HydrationBoundary state={dehydratedState}>
+        <SessionManager />
+        <div className="flex min-h-screen flex-col">
+          <header className="sticky top-0 z-50">
+            <NavBar />
+          </header>
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
+      </HydrationBoundary>
     </BaseProvider>
   );
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslation } from 'react-i18next';
-import React, { useEffect, useState } from 'react';
 import AboutUsMunicipalityInfoSection from './AboutUsMunicipalityInfoSection';
 import AboutUsPresidentSection from './AboutUsPresidentSection';
 import AboutUsConcilMembersSection from './AboutUsConcilMembersSection';
@@ -11,16 +10,10 @@ import ErrorMessage from '@/packages/common/components/ErrorMessage';
 import { Council, Position } from '@prisma/client';
 
 export default function AboutUsPage() {
-  const [president, setPresident] = useState<Council>();
-  const [councilMembers, setCouncilMembers] = useState<Council[]>([]);
   const { data, isLoading, error } = useGetCouncilMembers();
-
-  useEffect(() => {
-    if (data) {
-      setPresident(data.find(member => member.position === Position.PRESIDENT));
-      setCouncilMembers(data.filter(member => member.position !== Position.PRESIDENT));
-    }
-  }, [data]);
+  // Derived on render (not copied into state in an effect) so the server HTML already has the council.
+  const president: Council | undefined = data?.find(member => member.position === Position.PRESIDENT);
+  const councilMembers: Council[] = data?.filter(member => member.position !== Position.PRESIDENT) ?? [];
 
   const { t } = useTranslation();
 
@@ -29,7 +22,7 @@ export default function AboutUsPage() {
   if (error) return <ErrorMessage />;
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-mist to-sand">
+    <div className="from-mist to-sand min-h-screen bg-gradient-to-r">
       {/* Municipality Info Section */}
       <AboutUsMunicipalityInfoSection t={t} />
 

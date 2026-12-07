@@ -51,7 +51,9 @@ export const CompactCard = ({ news, orientation = 'horizontal' }: CompactCardPro
             {categoryLabel(news.category)}
           </span>
           <span className="mx-2">•</span>
-          {relativeDate(news.createdAt)}
+          <time dateTime={new Date(news.createdAt).toISOString()} suppressHydrationWarning>
+            {relativeDate(news.createdAt)}
+          </time>
         </div>
 
         <h3 className="line-clamp-2 text-base font-semibold text-gray-900 transition-colors group-hover:text-blue-600">{title}</h3>

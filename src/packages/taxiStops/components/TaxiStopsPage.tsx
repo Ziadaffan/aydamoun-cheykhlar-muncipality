@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslation } from 'react-i18next';
-import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/packages/common/hooks/useAuth';
 import Button from '@/packages/common/components/Button';
@@ -26,17 +25,12 @@ type TaxiStopItem = {
 
 export default function TaxiStopsPage() {
   const { t } = useTranslation();
-  const [taxiStops, setTaxiStops] = useState<TaxiStopItem[]>([]);
   const router = useRouter();
   const { role } = useAuth();
 
   const { data, isLoading, error } = useGetTaxiStops();
 
-  useEffect(() => {
-    if (data) {
-      setTaxiStops(data);
-    }
-  }, [data]);
+  const taxiStops: TaxiStopItem[] = data ?? [];
 
   if (isLoading) {
     return <Spinner className="min-h-screen" />;
@@ -47,7 +41,7 @@ export default function TaxiStopsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-mist to-sand py-12">
+    <div className="from-mist to-sand min-h-screen bg-gradient-to-r py-12">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <TaxiStopsHeader />

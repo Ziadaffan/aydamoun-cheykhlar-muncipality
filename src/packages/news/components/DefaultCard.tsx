@@ -45,7 +45,14 @@ export const DefaultCard = ({ news, t }: DefaultCardProps) => {
     <div className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       {/* Image */}
       <div className="relative h-48 flex-shrink-0 overflow-hidden bg-gray-100">
-        <Image src={currentImage} loader={newsImageLoader(currentImage)} alt={title} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+        <Image
+          src={currentImage}
+          loader={newsImageLoader(currentImage)}
+          alt={title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
         {hasMultipleImages && <NewsFleshesImage nextImage={nextImage} prevImage={prevImage} />}
@@ -54,7 +61,7 @@ export const DefaultCard = ({ news, t }: DefaultCardProps) => {
         {hasMultipleImages && <ImageIndicators currentImageIndex={currentImageIndex} news={news} setCurrentImageIndex={setCurrentImageIndex} />}
 
         {/* Category Badge */}
-        <div className="absolute top-4 start-4">
+        <div className="absolute start-4 top-4">
           <span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${categoryColors[news.category]}`}>
             {categoryLabel(news.category)}
           </span>
@@ -69,7 +76,9 @@ export const DefaultCard = ({ news, t }: DefaultCardProps) => {
           </svg>
           {news.author}
           <span className="mx-2">•</span>
-          {relativeDate(news.createdAt)}
+          <time dateTime={new Date(news.createdAt).toISOString()} suppressHydrationWarning>
+            {relativeDate(news.createdAt)}
+          </time>
         </div>
 
         <h3 className="mb-3 line-clamp-2 text-xl font-bold text-gray-900 transition-colors group-hover:text-blue-600">{title}</h3>

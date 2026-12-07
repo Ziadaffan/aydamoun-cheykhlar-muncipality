@@ -37,11 +37,7 @@ export default function NewsPage() {
   // Errors before the spinner, so a deleted article doesn't spin forever; a failed
   // background refresh keeps showing the article already loaded.
   if (error && !newsData) {
-    return error instanceof NewsRequestError && error.status === 404 ? (
-      <ErrorMessage message={t('news.page.notFound')} />
-    ) : (
-      <ErrorMessage />
-    );
+    return error instanceof NewsRequestError && error.status === 404 ? <ErrorMessage message={t('news.page.notFound')} /> : <ErrorMessage />;
   }
 
   if (isLoading || !news) {
@@ -66,7 +62,7 @@ export default function NewsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-mist to-sand py-8">
+    <div className="from-mist to-sand min-h-screen bg-gradient-to-r py-8">
       <div className="container mx-auto px-4">
         {/* Back Button */}
         <div className="mb-6">
@@ -138,7 +134,9 @@ export default function NewsPage() {
                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                   />
                 </svg>
-                <span>{formatNewsDate(news.createdAt)}</span>
+                <time dateTime={new Date(news.createdAt).toISOString()} suppressHydrationWarning>
+                  {formatNewsDate(news.createdAt)}
+                </time>
               </div>
             </div>
           </div>
@@ -155,7 +153,7 @@ export default function NewsPage() {
           <div className="border-t border-gray-200 bg-gray-50 p-6">
             <div className="flex items-center justify-between text-sm text-gray-600">
               <div className="flex items-center gap-4">
-                <span>{t('news.page.lastUpdated', { date: formatNewsDate(news.updatedAt) })}</span>
+                <span suppressHydrationWarning>{t('news.page.lastUpdated', { date: formatNewsDate(news.updatedAt) })}</span>
               </div>
             </div>
           </div>

@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { useGetDocuments } from '../hooks/useGetDocuments';
 import ErrorMessage from '@/packages/common/components/ErrorMessage';
 import Spinner from '@/packages/common/components/Spinner';
@@ -14,16 +13,10 @@ import DocumentsEmptyState from './DocumentsEmptyState';
 export default function DocumentsPage() {
   const { t } = useTranslation();
 
-  const [documents, setDocuments] = useState<Document[] | null>(null);
-
   const { data: documentsData, isLoading, error } = useGetDocuments();
   const { role } = useAuth();
 
-  useEffect(() => {
-    if (documentsData) {
-      setDocuments(documentsData);
-    }
-  }, [documentsData]);
+  const documents: Document[] | undefined = documentsData;
 
   if (isLoading) {
     return <Spinner className="min-h-screen" />;
@@ -34,7 +27,7 @@ export default function DocumentsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-mist to-sand py-12">
+    <div className="from-mist to-sand min-h-screen bg-gradient-to-r py-12">
       <div className="container mx-auto px-6">
         <div className="mx-auto max-w-6xl">
           {/* Header */}

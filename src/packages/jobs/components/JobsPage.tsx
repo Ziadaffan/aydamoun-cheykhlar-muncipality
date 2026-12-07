@@ -6,7 +6,6 @@ import JobCard from '@/packages/jobs/components/JobCard';
 import JobsEmptyState from '@/packages/jobs/components/JobsEmptyState';
 import JobsHeader from '@/packages/jobs/components/JobsHeader';
 import useGetJobs from '../hooks/useGetJobs';
-import { useEffect, useState } from 'react';
 import Spinner from '@/packages/common/components/Spinner';
 import ErrorMessage from '@/packages/common/components/ErrorMessage';
 import Button from '@/packages/common/components/Button';
@@ -16,7 +15,6 @@ import { useHashModal } from '@/packages/common/hooks/useHashModal';
 
 export default function JobsPage() {
   const { t } = useTranslation();
-  const [jobs, setJobs] = useState<Jobs[]>([]);
   const router = useRouter();
   const { role } = useAuth();
 
@@ -24,11 +22,7 @@ export default function JobsPage() {
   // /jobs#<id> (home, shared links, old /jobs/<id> links) opens that job.
   const { openId, open, close } = useHashModal(jobsData);
 
-  useEffect(() => {
-    if (jobsData) {
-      setJobs(jobsData);
-    }
-  }, [jobsData]);
+  const jobs: Jobs[] = jobsData ?? [];
 
   if (isLoading) {
     return <Spinner className="min-h-screen" />;
@@ -39,7 +33,7 @@ export default function JobsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-mist to-sand py-12">
+    <div className="from-mist to-sand min-h-screen bg-gradient-to-r py-12">
       <div className="container mx-auto px-6">
         <div className="mx-auto max-w-6xl">
           {/* Header */}

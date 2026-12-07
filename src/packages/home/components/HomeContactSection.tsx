@@ -1,6 +1,12 @@
 'use client';
 
-import MapCard from '@/packages/common/components/MapCard';
+import dynamic from 'next/dynamic';
+
+// Leaflet needs `window`: the map loads in the browser only, the rest of the section is server-rendered.
+const MapCard = dynamic(() => import('@/packages/common/components/MapCard'), {
+  ssr: false,
+  loading: () => <div className="h-[400px] w-full bg-gray-100" />,
+});
 import TextSkeleton from '@/packages/village-story/components/TextSkeleton';
 import { telHref, useLocalizedSiteSettings, type LocalizedSiteSettings } from '@/packages/site-settings/hooks/useLocalizedSiteSettings';
 

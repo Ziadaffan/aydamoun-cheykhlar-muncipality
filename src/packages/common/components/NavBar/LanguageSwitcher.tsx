@@ -15,7 +15,7 @@ type LanguageSwitcherProps = {
   onChange?: () => void;
 };
 
-/** Arabic / English toggle; i18next persists the choice in localStorage and src/i18n.ts updates <html lang dir>. */
+/** Arabic / English toggle; src/i18n.ts saves the choice in localStorage and updates <html lang dir>. */
 export default function LanguageSwitcher({ isMobile = false, onChange }: LanguageSwitcherProps) {
   const { i18n, t } = useTranslation();
   const current = siteLanguage(i18n.language);

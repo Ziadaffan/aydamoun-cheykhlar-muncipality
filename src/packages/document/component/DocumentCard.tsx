@@ -5,7 +5,7 @@ import Button from '@/packages/common/components/Button';
 import { useDeleteDocument } from '@/packages/document/hooks/useDeleteDocument';
 import { useTranslation } from 'react-i18next';
 import { useLocalized } from '@/lib/localized';
-import { dateLocale } from '@/packages/common/utils/date.utils';
+import { dateLocale, SITE_TIME_ZONE } from '@/packages/common/utils/date.utils';
 import { documentExtension, documentMimeType, isRemoteFileUrl } from '@/packages/document/utils/document.utils';
 
 type DocumentCardProps = {
@@ -25,6 +25,7 @@ const formatDate = (date: Date, language: string | undefined) => {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
+    timeZone: SITE_TIME_ZONE,
   });
 };
 
@@ -49,9 +50,9 @@ export default function DocumentCard({ document, role, t }: DocumentCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="mb-3 line-clamp-2 text-xl font-bold break-words text-gray-800 [overflow-wrap:anywhere]">{title}</h3>
+        <h3 className="mb-3 line-clamp-2 text-xl font-bold [overflow-wrap:anywhere] break-words text-gray-800">{title}</h3>
 
-        {description && <p className="mb-4 line-clamp-3 leading-relaxed break-words text-gray-600 [overflow-wrap:anywhere]">{description}</p>}
+        {description && <p className="mb-4 line-clamp-3 leading-relaxed [overflow-wrap:anywhere] break-words text-gray-600">{description}</p>}
 
         <div className="mb-4 text-xs text-gray-500">
           <span>

@@ -90,11 +90,15 @@ export default function AnnouncementGridCard({ t, announcement, open, onOpen, on
             <Megaphone className="h-16 w-16 opacity-80" />
           </div>
         )}
-        <div className="absolute top-4 start-4 flex flex-wrap gap-2">{badges}</div>
+        <div className="absolute start-4 top-4 flex flex-wrap gap-2">{badges}</div>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-3 text-sm text-gray-500">{relativeDate(new Date(announcement.createdAt))}</div>
+        <div className="mb-3 text-sm text-gray-500">
+          <time dateTime={new Date(announcement.createdAt).toISOString()} suppressHydrationWarning>
+            {relativeDate(new Date(announcement.createdAt))}
+          </time>
+        </div>
         <h3 className="mb-3 line-clamp-2 text-xl font-bold text-gray-900 transition-colors group-hover:text-blue-600">{title}</h3>
         <p className="mb-4 line-clamp-3 leading-relaxed whitespace-pre-line text-gray-600">{body}</p>
         <div className="flex-1" />

@@ -5,6 +5,9 @@ import './globals.css';
 import ClientLayout from './layout/ClientLayout';
 import { themeBootstrapScript } from '@/packages/common/utils/theme.utils';
 import { SITE_URL } from '@/lib/seo';
+import { prefetchQueries } from '@/lib/server-data';
+import { SiteSettingsService } from '@/packages/site-settings/services/site-settings.service';
+import { SITE_SETTINGS_QUERY_KEY } from '@/packages/site-settings/hooks/useSiteSettings';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -55,11 +58,17 @@ export const metadata: Metadata = {
 // 'i18nextLng' = LANGUAGE_STORAGE_KEY in src/i18n.ts (not imported: that module is client-side).
 const languageBootstrapScript = `try{var l=localStorage.getItem('i18nextLng');if(l&&l.indexOf('en')===0){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}`;
 
-export default function RootLayout({
+// Pages are rebuilt at most every minute with fresh data (see src/lib/server-data.tsx).
+export const revalidate = 60;
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Contact details and social links shown in the footer on every page.
+  const siteData = await prefetchQueries([{ queryKey: [...SITE_SETTINGS_QUERY_KEY], load: () => SiteSettingsService.instance().get() }]);
+
   return (
     // The server always renders Arabic/RTL; the inline script switches lang/dir before first paint when the
     // visitor chose English (i18next caches the choice in localStorage), so there is no RTL→LTR flash.
@@ -75,7 +84,7 @@ export default function RootLayout({
         <meta name="google-site-verification" content="jbv3hYwCYoalgc0zsI2HwrSuGi3H9g_cbpvjHQDawVE" />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} ${amiri.variable} ${balooBhaijaan2.variable} antialiased`}>
-        <ClientLayout>{children}</ClientLayout>
+        <ClientLayout dehydratedState={siteData}>{children}</ClientLayout>
       </body>
     </html>
   );

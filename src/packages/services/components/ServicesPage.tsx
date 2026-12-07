@@ -2,8 +2,8 @@
 
 import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
-import ServicesHeroSection from '../../packages/services/components/ServicesHeroSection';
-import ServicesCategorySection from '../../packages/services/components/ServicesCategorySection';
+import ServicesHeroSection from './ServicesHeroSection';
+import ServicesCategorySection from './ServicesCategorySection';
 import { useGetServices } from '@/packages/services/hooks/useGetServices';
 import { ServiceType, Service } from '@prisma/client';
 import Spinner from '@/packages/common/components/Spinner';
@@ -45,10 +45,8 @@ export default function ServicesPage() {
   if (error) return <ErrorMessage />;
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-mist to-sand">
-      {!isAuthenticated && (
-        <AuthBanner />
-      )}
+    <div className="from-mist to-sand min-h-screen bg-gradient-to-r">
+      {!isAuthenticated && <AuthBanner />}
 
       {/* Hero Section */}
       <ServicesHeroSection t={t} />
