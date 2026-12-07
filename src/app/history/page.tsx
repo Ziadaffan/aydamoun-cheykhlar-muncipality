@@ -8,7 +8,7 @@ import { VILLAGE_STORY_QUERY_KEY } from '@/packages/village-story/hooks/useVilla
 export const metadata: Metadata = {
   title: 'حكاية بلدتنا | Our Village History',
   description:
-    'اكتشف تاريخ عيدمون وشيخلار وتراثهما في قضاء عكار شمال لبنان. Explore the history and heritage of Aydamoun and Cheikh Lahr in Akkar, northern Lebanon.',
+    'اكتشف تاريخ عيدمون وشيخلار وتراثهما في قضاء عكار شمال لبنان. Explore the history and heritage of Aydamoun and Cheykhlar in Akkar, northern Lebanon.',
   alternates: { canonical: '/history' },
 };
 

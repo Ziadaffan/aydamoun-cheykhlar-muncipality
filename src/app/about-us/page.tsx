@@ -6,7 +6,7 @@ import { AboutUsService } from '@/packages/about-us/services/about-us.service';
 export const metadata: Metadata = {
   title: 'من نحن | About Us',
   description:
-    'تعرّف على بلدية عيدمون شيخلار ومجلسها البلدي ورسالتها في خدمة المجتمع. Learn about Aydamoun Cheikh Lahr Municipality, its council and community work in Akkar, Lebanon.',
+    'تعرّف على بلدية عيدمون شيخلار ومجلسها البلدي ورسالتها في خدمة المجتمع. Learn about Aydamoun Cheykhlar Municipality, its council and community work in Akkar, Lebanon.',
   alternates: { canonical: '/about-us' },
 };
 

@@ -6,7 +6,7 @@ import { SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'المستندات | Documents',
-  description: 'مستندات ونماذج بلدية عيدمون شيخلار. Official documents and forms of Aydamoun Cheikh Lahr Municipality.',
+  description: 'مستندات ونماذج بلدية عيدمون شيخلار. Official documents and forms of Aydamoun Cheykhlar Municipality.',
   alternates: { canonical: '/documents' },
 };
 

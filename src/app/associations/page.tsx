@@ -5,7 +5,7 @@ import { AssociationsService } from '@/packages/associations/services/associatio
 
 export const metadata: Metadata = {
   title: 'المؤسسات | Associations',
-  description: 'المؤسسات والجمعيات في عيدمون شيخلار. Associations and organizations of Aydamoun Cheikh Lahr, Akkar, Lebanon.',
+  description: 'المؤسسات والجمعيات في عيدمون شيخلار. Associations and organizations of Aydamoun Cheykhlar, Akkar, Lebanon.',
   alternates: { canonical: '/associations' },
 };
 

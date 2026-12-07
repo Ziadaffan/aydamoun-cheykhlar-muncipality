@@ -5,7 +5,7 @@ import { JobsService } from '@/packages/jobs/services/jobs.service';
 
 export const metadata: Metadata = {
   title: 'الوظائف | Jobs',
-  description: 'فرص العمل في عيدمون شيخلار وجوارها. Job opportunities in Aydamoun Cheikh Lahr and the surrounding area, Akkar, Lebanon.',
+  description: 'فرص العمل في عيدمون شيخلار وجوارها. Job opportunities in Aydamoun Cheykhlar and the surrounding area, Akkar, Lebanon.',
   alternates: { canonical: '/jobs' },
 };
 

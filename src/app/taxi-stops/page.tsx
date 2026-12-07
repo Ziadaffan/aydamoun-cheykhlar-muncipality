@@ -5,7 +5,7 @@ import { TaxiStopsService } from '@/packages/taxiStops/services/taxiStops.servic
 
 export const metadata: Metadata = {
   title: 'مواقف التاكسي | Taxi Stops',
-  description: 'مواقف التاكسي وخطوطها ومواعيدها في عيدمون شيخلار. Taxi stops, routes and times in Aydamoun Cheikh Lahr, Akkar, Lebanon.',
+  description: 'مواقف التاكسي وخطوطها ومواعيدها في عيدمون شيخلار. Taxi stops, routes and times in Aydamoun Cheykhlar, Akkar, Lebanon.',
   alternates: { canonical: '/taxi-stops' },
 };
 

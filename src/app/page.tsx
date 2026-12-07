@@ -9,7 +9,7 @@ import { VILLAGE_STORY_QUERY_KEY } from '@/packages/village-story/hooks/useVilla
 export const metadata: Metadata = {
   title: 'الصفحة الرئيسية | Home',
   description:
-    'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان. أخبار البلدية، خدمات المواطنين، تاريخ البلدة ومعلومات التواصل. Official website of Aydamoun Cheikh Lahr Municipality, with local services, news and village history.',
+    'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان. أخبار البلدية، خدمات المواطنين، تاريخ البلدة ومعلومات التواصل. Official website of Aydamoun Cheykhlar Municipality, with local services, news and village history.',
   alternates: { canonical: '/' },
 };
 

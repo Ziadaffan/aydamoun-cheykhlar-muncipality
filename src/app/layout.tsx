@@ -8,6 +8,8 @@ import { SITE_URL } from '@/lib/seo';
 import { prefetchQueries } from '@/lib/server-data';
 import { SiteSettingsService } from '@/packages/site-settings/services/site-settings.service';
 import { SITE_SETTINGS_QUERY_KEY } from '@/packages/site-settings/hooks/useSiteSettings';
+import type { SiteSettingsDto } from '@/packages/site-settings/types';
+import { municipalityStructuredData, toJsonLd } from '@/lib/structured-data';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -34,11 +36,11 @@ const balooBhaijaan2 = Baloo_Bhaijaan_2({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'بلدية عيدمون شيخلار | Aydamoun Cheikh Lahr Municipality',
-    template: '%s | Aydamoun Cheikh Lahr Municipality',
+    default: 'بلدية عيدمون شيخلار | Aydamoun Cheykhlar Municipality',
+    template: '%s | Aydamoun Cheykhlar Municipality',
   },
   description:
-    'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان. Official website of Aydamoun Cheikh Lahr Municipality in Akkar, Lebanon, with local services and community information.',
+    'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان. Official website of Aydamoun Cheykhlar Municipality in Akkar, Lebanon, with local services and community information.',
   alternates: {
     canonical: '/',
   },
@@ -46,8 +48,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ar_LB',
     siteName: 'بلدية عيدمون شيخلار',
-    title: 'بلدية عيدمون شيخلار | Aydamoun Cheikh Lahr Municipality',
-    description: 'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان. Official website of Aydamoun Cheikh Lahr Municipality in Lebanon.',
+    title: 'بلدية عيدمون شيخلار | Aydamoun Cheykhlar Municipality',
+    description: 'الموقع الرسمي لبلدية عيدمون شيخلار في عكار، لبنان. Official website of Aydamoun Cheykhlar Municipality in Lebanon.',
   },
   robots: {
     index: true,
@@ -66,8 +68,15 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Contact details and social links shown in the footer on every page.
-  const siteData = await prefetchQueries([{ queryKey: [...SITE_SETTINGS_QUERY_KEY], load: () => SiteSettingsService.instance().get() }]);
+  // Contact details and social links: shown in the footer and given to search engines, on every page.
+  let settings: SiteSettingsDto | null = null;
+  try {
+    settings = await SiteSettingsService.instance().get();
+  } catch (error) {
+    // The footer then loads them in the browser; the structured data goes without them.
+    console.error('Loading the site settings failed:', error);
+  }
+  const siteData = await prefetchQueries(settings ? [{ queryKey: [...SITE_SETTINGS_QUERY_KEY], load: async () => settings }] : []);
 
   return (
     // The server always renders Arabic/RTL; the inline script switches lang/dir before first paint when the
@@ -79,8 +88,9 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
         <meta
           name="keywords"
-          content="بلدية عيدمون شيخلار, عيدمون شيخلار, بلدية عيدمون, شيخلار, خدمات بلدية عيدمون, بلدية شيخلار الرسمية, خدمات المواطنين في عيدمون, بلدية عيدمون شيخلار الرسمية, خدمات بلدية عيدمون شيخلار, municipality services, Aydamoun Cheikh Lahr,  Aydamoun municipality, Cheikh Lahr municipality"
+          content="بلدية عيدمون شيخلار, عيدمون شيخلار, بلدية عيدمون, شيخلار, خدمات بلدية عيدمون, بلدية شيخلار الرسمية, خدمات المواطنين في عيدمون, بلدية عيدمون شيخلار الرسمية, خدمات بلدية عيدمون شيخلار, municipality services, Aydamoun Cheykhlar, Aydamoun Cheykhlar Municipality, Aydamoun municipality, Cheykhlar municipality"
         />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(municipalityStructuredData(settings)) }} />
         <meta name="google-site-verification" content="jbv3hYwCYoalgc0zsI2HwrSuGi3H9g_cbpvjHQDawVE" />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} ${amiri.variable} ${balooBhaijaan2.variable} antialiased`}>

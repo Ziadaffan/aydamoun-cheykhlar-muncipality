@@ -5,7 +5,7 @@ import { AnnouncementsService } from '@/packages/announcements/services/announce
 
 export const metadata: Metadata = {
   title: 'الإعلانات | Announcements',
-  description: 'إعلانات بلدية عيدمون شيخلار الحالية. Current announcements from Aydamoun Cheikh Lahr Municipality, Akkar, Lebanon.',
+  description: 'إعلانات بلدية عيدمون شيخلار الحالية. Current announcements from Aydamoun Cheykhlar Municipality, Akkar, Lebanon.',
   alternates: { canonical: '/announcements' },
 };
 
